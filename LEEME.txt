@@ -1,0 +1,50 @@
+CONTROL OPERACIONAL — INSTALACIÓN EN CHROME
+
+Qué se corrigió
+El HTML original no tenía un manifiesto de instalación. Se agregó un
+manifiesto externo, iconos PNG y un botón que utiliza la instalación nativa
+de Chrome cuando el navegador la ofrece. No se cambiaron los datos, la
+configuración de Firebase, el inicio de sesión ni los módulos existentes.
+Se conserva el diseño y se reutiliza el icono original.
+
+IMPORTANTE: el HTML solo no basta para esta solución.
+Publica todos estos archivos juntos, respetando esta estructura:
+
+index.html
+manifest.webmanifest
+icons/
+  icon-192.png
+  icon-512.png
+  apple-touch-icon.png
+
+Pasos en GitHub
+1. Guarda una copia del HTML que tienes actualmente.
+2. Descomprime el ZIP y sube index.html, manifest.webmanifest y la carpeta
+   icons a la misma carpeta que GitHub Pages publica. Reemplaza index.html
+   si ya existe. LEEME.txt no es necesario para la aplicación.
+3. En el repositorio, abre Settings > Pages y comprueba la carpeta/rama
+   publicada. Espera a que GitHub termine de publicar los cambios.
+4. Abre https://seg-ctg.github.io/Control.Operacional/ en Chrome.
+   Usa el enlace HTTPS de GitHub Pages, no la vista del código en github.com,
+   ni raw.githubusercontent.com, ni el archivo descargado en tu computadora.
+   Si antes abrías otro nombre de HTML, ahora abre index.html en la misma
+   carpeta publicada; no cambies el nombre sin ajustar start_url en el manifiesto.
+5. En Chrome actualizado y fuera del modo incógnito, abre esa página y pulsa
+   Instalar aplicación. Si Chrome todavía no ofrece su ventana de instalación,
+   usa su menú y busca Instalar aplicación o Añadir a la pantalla de inicio.
+   Las opciones dependen del sistema y de la versión de Chrome.
+
+Cómo comprobar la publicación
+Desde la misma carpeta de tu página, abre manifest.webmanifest y
+icons/icon-192.png: deben mostrar el manifiesto y el icono, no un error 404.
+En Chrome de escritorio también puedes revisar DevTools > Application >
+Manifest para consultar los problemas que indique el navegador.
+
+Alcance y verificación
+Se comprobaron localmente el manifiesto, los tamaños de los iconos, la
+lectura del manifiesto por Chromium y el comportamiento del botón con
+respuestas de instalación simuladas. No se realizó una instalación real en
+el dispositivo del usuario ni se verificó su publicación en GitHub Pages.
+Se revisó https://seg-ctg.github.io/Control.Operacional/: responde correctamente,
+pero no declara un manifiesto. La nueva versión aún no está publicada allí.
+No se agregó funcionamiento sin internet: Firebase sigue requiriendo conexión.
